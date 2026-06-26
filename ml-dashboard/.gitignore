@@ -1,0 +1,34 @@
+# ===========================
+# .gitignore — files Git will NEVER upload to GitHub
+# ===========================
+
+# --- SECRET FILES (most important!) ---
+# .env files hold your passwords/API keys — NEVER commit these
+.env
+.env.local
+.env.production
+
+# --- Node.js (backend & frontend) ---
+node_modules/        # installed packages — too large, regenerated with npm install
+dist/                # build output
+.DS_Store            # Mac system file
+
+# --- Python (ml-service) ---
+__pycache__/         # Python compiled files
+*.pyc
+*.pyo
+venv/                # Python virtual environment
+.venv/
+*.egg-info/
+
+# --- Uploaded files ---
+# User-uploaded CSVs go here — don't push to GitHub
+backend/uploads/
+
+# --- ML saved models ---
+# Trained model files can be large
+ml-service/saved_models/
+
+# --- Logs ---
+*.log
+logs/

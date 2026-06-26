@@ -1,0 +1,20 @@
+# render.yaml — Render deployment config for ML Dashboard backend
+# Render reads this file automatically when you connect your GitHub repo
+services:
+  - type: web
+    name: ml-dashboard-backend
+    env: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false        # sync:false = you set this manually in Render dashboard
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: ML_SERVICE_URL
+        sync: false        # set to your Python service URL after deploying it

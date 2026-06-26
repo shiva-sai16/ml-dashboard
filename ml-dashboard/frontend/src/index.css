@@ -1,0 +1,24 @@
+/* ============================================================
+   index.css — Global Styles
+   The @tailwind directives inject Tailwind's classes into CSS.
+   This file is imported in main.jsx.
+   ============================================================ */
+
+/* Tailwind base: resets browser default styles */
+@tailwind base;
+
+/* Tailwind components: pre-built component classes */
+@tailwind components;
+
+/* Tailwind utilities: the utility classes like flex, p-4, text-blue-500 */
+@tailwind utilities;
+
+/* Custom global styles */
+body {
+  @apply bg-gray-950 text-gray-100 antialiased;
+}
+
+/* Scrollbar styling for a polished look */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { @apply bg-gray-900; }
+::-webkit-scrollbar-thumb { @apply bg-gray-700 rounded-full; }
